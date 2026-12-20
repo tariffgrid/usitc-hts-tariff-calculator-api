@@ -1,34 +1,91 @@
-# TariffGrid — Live U.S. Trade, Compliance & Public Data APIs
+# TariffGrid — Regulatory, Trade & Compliance DaaS for AI Agents
 
-Production-ready, live-queried APIs and AI-agent tools built directly on official U.S. government data sources (`hts.usitc.gov`, `federalregister.gov`, `api.fda.gov`, `api.usaspending.gov`, `saferproducts.gov`, and `data.sec.gov`).
+Structured, machine-readable **Data-as-a-Service (DaaS)** APIs powered by authoritative U.S. government registries. Built for **AI agents (MCP), supply-chain platforms, importers, compliance teams, and financial automation**.
 
-> **Browse All Live APIs & MCP Tools:** [TariffGrid on Apify Store](https://apify.com/tariffgrid)
+**Zero scraping fragility · Standardized JSON/CSV · Pay-per-record pricing · Native MCP & REST API**
 
-## Live APIs & Actors
-| API / Actor | Official Source | Best For |
-|---|---|---|
-| **[USITC HS Code Lookup, Tariff Duty Calculator & Trade Feed](https://apify.com/tariffgrid/usitc-hs-code-lookup-tariff-duty-calculator-trade-feed)** | `hts.usitc.gov` & `federalregister.gov` | 10-digit HTS codes, duty/FTA rates, MPF math & CBP/USTR notices |
-| **[US FDA Recalls & Enforcement Scraper](https://apify.com/tariffgrid/us-fda-recalls-enforcement-scraper-food-drug-device)** | `api.fda.gov` | Class I/II/III food, drug & medical device recall monitoring |
-| **[USASpending Federal Contracts & GovCon Awards](https://apify.com/tariffgrid/usaspending-federal-contracts-govcon-awards-scraper)** | `api.usaspending.gov` | Federal contracts, grants, contractor names & award amounts |
-| **[US CPSC Consumer Product Safety Recalls](https://apify.com/tariffgrid/us-cpsc-consumer-product-safety-recalls-scraper)** | `saferproducts.gov` | Product recalls, UPCs, origin country, hazards & remedies |
-| **[SEC EDGAR Company Filings (10-K, 10-Q, 8-K, Form 4)](https://apify.com/tariffgrid/sec-edgar-company-filings-scraper-10-k-10-q-8-k-form-4)** | `data.sec.gov` | Public company filings, insider trades & direct SEC links |
+---
 
-## Quick Run Example (USITC HTS via Apify API)
+## Live Production Data Feeds
+
+| Data Product | Source Registry | Coverage | Pricing (from / 1K rows) | Endpoint |
+| --- | --- | --- | --- | --- |
+| **USITC HTS Tariff & Duty Feed** | `hts.usitc.gov` · `federalregister.gov` | HS codes, duty rates, MPF estimates, Section 301 & CBP notices | `$3.00` | [Run on Apify](https://apify.com/tariffgrid/usitc-hs-code-lookup-tariff-duty-calculator-trade-feed) |
+| **US CPSC Product Safety Recalls** | `saferproducts.gov` | Consumer product recalls, hazards, brands, remedies, country of origin | `$3.00` | [Run on Apify](https://apify.com/tariffgrid/us-cpsc-consumer-product-safety-recalls-scraper) |
+| **US FDA Recalls & Enforcement** | `api.fda.gov` | Food, drug & medical device recalls (Class I/II/III) | `$3.00` | [Run on Apify](https://apify.com/tariffgrid/us-fda-recalls-enforcement-scraper-food-drug-device) |
+| **SEC EDGAR Company Filings** | `data.sec.gov` | Live 10-K, 10-Q, 8-K & Form 4 insider trading filings | `$4.00` | [Run on Apify](https://apify.com/tariffgrid/sec-edgar-company-filings-scraper-10-k-10-q-8-k-form-4) |
+| **USASpending GovCon Awards** | `api.usaspending.gov` | Federal contracts, agencies, recipients, dollar values & NAICS | `$4.00` | [Run on Apify](https://apify.com/tariffgrid/usaspending-federal-contracts-govcon-awards-scraper) |
+
+> **Coming Jan 2027:** Shopify Store Catalog, Pricing & Stock JSON Feed *(tested, awaiting next Apify publishing slot)*.
+
+---
+
+## Quick Start — REST API (`cURL`)
+
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/tariffgrid~usitc-hs-code-lookup-tariff-duty-calculator-trade-feed/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "mode": "both",
     "keywords": ["6109", "8507"],
-    "unitValueUsd": 12.5,
-    "quantity": 500,
+    "unitValueUsd": 10,
+    "quantity": 100,
     "maxResultsPerKeyword": 15,
     "federalRegisterTerm": "tariff"
   }'
 ```
 
-## AI Agent & MCP Ready
-All 5 Actors run natively via the hosted **Apify MCP Server** and connect directly with Claude, ChatGPT, Cursor, Zapier, Make, and n8n.
+## JavaScript / Node.js
+
+```javascript
+const res = await fetch(
+  'https://api.apify.com/v2/acts/tariffgrid~us-cpsc-consumer-product-safety-recalls-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN',
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      recallDateStart: '2026-01-01',
+      keyword: 'battery',
+      maxResults: 25,
+    }),
+  }
+);
+const recalls = await res.json();
+console.log(recalls);
+```
+
+## Python
+
+```python
+import requests
+
+url = "https://api.apify.com/v2/acts/tariffgrid~sec-edgar-company-filings-scraper-10-k-10-q-8-k-form-4/run-sync-get-dataset-items"
+params = {"token": "YOUR_APIFY_TOKEN"}
+payload = {
+    "tickers": ["AAPL", "NVDA", "MSFT"],
+    "formTypes": ["4", "8-K"],
+    "maxFilingsPerTicker": 15,
+}
+data = requests.post(url, params=params, json=payload).json()
+print(data[:3])
+```
+
+## Connect to AI Agents (MCP Server)
+
+All live TariffGrid feeds are available via Apify's official MCP server (`mcp.apify.com`) for **Claude, Cursor, Windsurf, ChatGPT, n8n, Zapier & Make**:
+
+```json
+{
+  "mcpServers": {
+    "tariffgrid-apify": {
+      "url": "https://mcp.apify.com/?actors=tariffgrid/usitc-hs-code-lookup-tariff-duty-calculator-trade-feed,tariffgrid/us-cpsc-consumer-product-safety-recalls-scraper,tariffgrid/us-fda-recalls-enforcement-scraper-food-drug-device,tariffgrid/sec-edgar-company-filings-scraper-10-k-10-q-8-k-form-4,tariffgrid/usaspending-federal-contracts-govcon-awards-scraper"
+    }
+  }
+}
+```
 
 ---
-Maintained by **[TariffGrid](https://apify.com/tariffgrid)** · MIT Licensed Client Examples
+
+## License
+
+MIT — Client examples and integration guides are open source. Data feeds run via TariffGrid on Apify.
