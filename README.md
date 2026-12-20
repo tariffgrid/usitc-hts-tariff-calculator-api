@@ -1,16 +1,19 @@
-# USITC HS Code Lookup, Tariff Duty Calculator & Trade Feed
+# TariffGrid — Live U.S. Trade, Compliance & Public Data APIs
 
-Get live **10-digit U.S. Harmonized Tariff Schedule (HTS)** codes, General/Special (FTA) duty rates, estimated **customs duty + Merchandise Processing Fee (MPF)**, and real-time **Federal Register** tariff notices (CBP, USTR, USITC, ITA) in clean JSON or CSV.
+Production-ready, live-queried APIs and AI-agent tools built directly on official U.S. government data sources (`hts.usitc.gov`, `federalregister.gov`, `api.fda.gov`, `api.usaspending.gov`, `saferproducts.gov`, and `data.sec.gov`).
 
-> **Live Hosted API & MCP Tool:** [Run on Apify Store](https://apify.com/tariffgrid/usitc-hs-code-lookup-tariff-duty-calculator-trade-feed)
+> **Browse All Live Hosted APIs & MCP Tools:** [TariffGrid on Apify Store](https://apify.com/tariffgrid)
 
-## Features
-- **Live official government sources:** Queries `hts.usitc.gov` and `federalregister.gov` directly (no stale CSV dumps).
-- **Heading-scoped duty inheritance:** Resolves USITC indent hierarchies without cross-heading rate leaks.
-- **Built-in MPF & duty math:** Calculates per-unit duty, formal-entry MPF (0.3464%, $32.71 min / $634.62 max), and total shipment exposure.
-- **AI Agent & MCP Ready:** Works out of the box with Cursor, Claude, n8n, and the Apify MCP Server.
+## Live APIs & Actors
+| API / Actor | Official Source | Best For |
+|---|---|---|
+| **[USITC HS Code Lookup, Tariff Duty Calculator & Trade Feed](https://apify.com/tariffgrid/usitc-hs-code-lookup-tariff-duty-calculator-trade-feed)** | `hts.usitc.gov` & `federalregister.gov` | 10-digit HTS codes, duty/FTA rates, MPF math, CBP/USTR notices |
+| **[US FDA Recalls & Enforcement Scraper](https://apify.com/tariffgrid)** | `api.fda.gov` | Class I/II/III food, drug & medical device recall monitoring |
+| **[USASpending Federal Contracts & GovCon Awards](https://apify.com/tariffgrid)** | `api.usaspending.gov` | Federal contracts, grants, contractor names & award amounts |
+| **[US CPSC Consumer Product Safety Recalls](https://apify.com/tariffgrid)** | `saferproducts.gov` | Product recalls, UPCs, origin country, hazards & remedies |
+| **[SEC EDGAR Company Filings (10-K, 10-Q, 8-K, Form 4)](https://apify.com/tariffgrid)** | `data.sec.gov` | Public company filings, insider trades & direct SEC links |
 
-## Quick Run via Apify API (cURL)
+## Quick Run Example (USITC HTS via Apify API)
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/tariffgrid~usitc-hs-code-lookup-tariff-duty-calculator-trade-feed/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
@@ -24,16 +27,8 @@ curl -X POST "https://api.apify.com/v2/acts/tariffgrid~usitc-hs-code-lookup-tari
   }'
 ```
 
-## Example MCP Server Config
-Point your MCP client to the hosted Apify MCP Server with Actor ID:
-`tariffgrid/usitc-hs-code-lookup-tariff-duty-calculator-trade-feed`
-
-## Common 4-Digit HTS Headings
-- `6109` — Cotton & knit t-shirts / tank tops
-- `8507` — Lithium-ion & lead-acid storage batteries
-- `6203` — Men's/boys' woven suits, trousers & jackets
-- `8471` — Computers, laptops & data processing units
-- `7616` — Aluminum parts & articles
+## AI Agent & MCP Ready
+All Actors work natively via the hosted **Apify MCP Server** with Claude, ChatGPT, Cursor, Make, and n8n.
 
 ---
-Built by **TariffGrid** · [Try on Apify Store](https://apify.com/tariffgrid/usitc-hs-code-lookup-tariff-duty-calculator-trade-feed)
+Maintained by **[TariffGrid](https://apify.com/tariffgrid)** · MIT Licensed Client Examples
