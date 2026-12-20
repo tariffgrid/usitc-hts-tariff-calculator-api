@@ -1,0 +1,18 @@
+{
+  "name": "tariffgrid-usitc-hts-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for live USITC 10-digit HS code lookup, duty & MPF estimation, and Federal Register tariff notices via TariffGrid Apify Actor.",
+  "type": "module",
+  "main": "mcp-server.js",
+  "bin": {
+    "tariffgrid-usitc-hts-mcp": "./mcp-server.js"
+  },
+  "scripts": {
+    "start": "node mcp-server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "license": "MIT"
+}
